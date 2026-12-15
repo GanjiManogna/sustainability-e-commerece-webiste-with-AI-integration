@@ -1,122 +1,92 @@
-![Screenshot 2025-07-08 131138](https://github.com/user-attachments/assets/d8e8d573-b3e4-49df-b094-20fef4cdc4d9)
+![EcoRevive project screenshot dated July 8, 2025shot](https://github.com/user-attachments/assets/d8e8d573-b3e4-49df-b094-20fef4cdc4d9)
 
 # Sustainability E-Commerce Website with AI Integration
 
-This repository contains the code for my mini project as a student, focused on building a sustainable e-commerce platform enhanced with AI features. The project demonstrates my learning in full-stack web development, backend integration, and basic AI/ML service usage.
+A student project exploring a sustainable-shopping storefront and an AI-assisted product redesign concept.
 
 ---
 
 ## Project Overview
 
-This mini project aims to:
-- Promote sustainable shopping through a modern e-commerce website
-- Integrate AI for product recommendations or analysis
-- Practice full-stack development using React, Node.js, Python, and Django
-
----
+The repository contains a React storefront, a separate Express/Mongoose API scaffold, and Python image-redesign experiments. These folders are not currently documented as one verified, end-to-end runnable deployment.
 
 ## Features
-- User registration and login
-- Product listing and management
-- AI-powered product analysis (using Python backend)
-- Admin dashboard (Django)
-- Responsive frontend (React)
 
----
+- React storefront pages for product browsing, categories, accounts, and product details.
+- Express route and Mongoose model code for user and product API operations.
+- Separate Python image-redesign code using Stable Diffusion with ControlNet and Canny edges.
+- A Django project scaffold is also present under `my-app/frontend/backend`; its integration and run configuration are not established by the tracked frontend code.
 
 ## Technologies Used
-- **Frontend:** React.js
-- **Backend:** Node.js/Express, Python (Flask/FastAPI), Django
-- **Database:** MongoDB (Node backend)
-- **AI Integration:** Hugging Face or similar APIs (Python backend)
 
----
+- **Frontend:** React 19, React Router, React Bootstrap, Axios, Create React App (`react-scripts`).
+- **API scaffold:** Node.js, Express, Mongoose, MongoDB, `dotenv`, JWT, and `bcryptjs`.
+- **Image-redesign experiments:** Python, Flask/CORS and Diffusers/ControlNet in `backend-python/app.py`; Gradio and Diffusers/ControlNet in `backend-python/redesign_app.py`; PyTorch, OpenCV, Pillow, NumPy, and Hugging Face Hub.
+- **Other scaffold:** Django files exist under the frontend folder; no checked-in Python dependency manifest was found for that scaffold.
+
+The source does not support describing FastAPI as part of this project. The Python experiments are separate from the React UI: the React Redesign route opens a hosted Gradio URL, while the Flask endpoint is a separate local implementation.
 
 ## Project Structure
-```
-my-app (2)/
-  ├── my-app/
-  │   ├── backend/           # Node.js/Express backend
-  │   ├── backend-node/      # (Additional Node.js backend)
-  │   ├── backend-python/    # Python backend (AI/ML services)
-  │   └── frontend/          # React frontend + Django backend
-  └── ...
-```
 
----
+```text
+my-app/
+├── frontend/             # React application and a separate Django scaffold
+│   ├── package.json      # React / Create React App dependencies
+│   └── backend/          # Django project files
+├── backend/              # Express/Mongoose API code and package.json
+├── backend-node/         # Additional Node.js source; no independent run manifest verified
+└── backend-python/       # Flask and Gradio image-redesign experiments
+```
 
 ## How to Run (For Reviewers/Faculty)
 
 ### 1. Clone the repository
+
 ```sh
 git clone https://github.com/GanjiManogna/sustainability-e-commerece-webiste-with-AI-integration.git
 cd sustainability-e-commerece-webiste-with-AI-integration
 ```
 
-### 2. Install dependencies
-- For Node.js backend: `cd my-app/backend && npm install`
-- For Python backend: `cd my-app/backend-python && pip install -r requirements.txt`
-- For Django backend: `cd my-app/frontend/backend && pip install -r requirements.txt`
-- For React frontend: `cd my-app/frontend && npm install`
+### 2. Run the React frontend
 
-### 3. Start the services
-- Node.js backend: `npm start`
-- Python backend: `python app.py`
-- Django backend: `python manage.py runserver`
-- React frontend: `npm start`
+```sh
+cd my-app/frontend
+npm install
+npm start
+```
 
----
+Create React App prints its local development URL. This starts the frontend only. Account/API operations call a local API URL, and the repository's configured Express `start` script currently targets `src/index.js`, which contains React component code rather than an Express server entry point. A working full-stack startup sequence therefore cannot be verified from the checked-in configuration.
 
+### 3. Image-redesign experiment
+
+The Python files are separate experiments. `backend-python/app.py` is a Flask endpoint that loads Diffusers/ControlNet models and expects an `HF_API_TOKEN`; `backend-python/redesign_app.py` is a Gradio app that expects `HF_TOKEN` and a CUDA device. No `requirements.txt` is tracked in this folder, so a reproducible install command cannot be provided without guessing dependencies or versions. Do not place tokens in source files or commit them.
 
 ## AI-Powered Resell/Redesign Feature
 
-This project includes an AI-powered resell/redesign page that allows users to upload a product image and describe how they want it redesigned. The app uses Stable Diffusion with ControlNet (Canny) to generate a new, detailed version of the product while preserving its shape.
-
-**How it works:**
-- Canny edge detection extracts the product's shape.
-- Stable Diffusion with ControlNet generates a new image based on your prompt and the original shape.
-- The redesigned image is displayed instantly in a Gradio web interface.
-
-**How to Run:**
-1. Set your Hugging Face token as an environment variable:
-   - On Windows CMD:
-     ```cmd
-     set HF_TOKEN=your_huggingface_token_here
-     ```
-2. Install dependencies:
-   ```sh
-   pip install gradio diffusers transformers accelerate opencv-python pillow numpy huggingface_hub
-   ```
-3. Run the redesign app:
-   ```sh
-   python my-app/backend-python/redesign_app.py
-   ```
-4. Open the Gradio link shown in your terminal (e.g., http://127.0.0.1:7860 or the public share link).
-
-**Note:** Requires a CUDA-enabled GPU and a valid Hugging Face account for model access. 
-
----
+The Python code applies Canny edge detection and passes the resulting control image to a Stable Diffusion/ControlNet image-to-image pipeline. The Flask implementation exposes a `/redesign` endpoint; the separate Gradio script exposes its own interface. The repository does not establish that these local services are integrated with the React form, and this README does not claim that the hosted demo is currently available.
 
 ## Notes
-- This project is for academic purposes and may use test/demo API keys.
-- AI features are basic and for demonstration only.
-- Please contact me for any questions or clarifications regarding the code or setup.
 
----
+- The repository is for academic demonstration; no model-quality or performance metric is claimed here.
+- Backend configuration and local service integration need verification before describing the repository as a complete full-stack launch.
+- Keep database and Hugging Face credentials in private environment configuration, never in source control.
 
 ## Acknowledgements
-- [Hugging Face](https://huggingface.co/) for AI APIs
-- [MongoDB](https://www.mongodb.com/), [React](https://reactjs.org/), [Node.js](https://nodejs.org/), [Django](https://www.djangoproject.com/)
+
+- [Hugging Face](https://huggingface.co/)
+- [MongoDB](https://www.mongodb.com/)
+- [React](https://react.dev/)
+- [Node.js](https://nodejs.org/)
+- [Django](https://www.djangoproject.com/)
 
 ---
-![Screenshot 2025-07-08 131315](https://github.com/user-attachments/assets/bdddef53-b122-472b-ab96-40d2bf3787d1)
-![Screenshot 2025-07-08 131240](https://github.com/user-attachments/assets/fe7541bc-996f-454b-bdea-9b8fbea20eba)
-![Screenshot 2025-07-08 131203](https://github.com/user-attachments/assets/0948b768-69f4-429a-920d-032ea57bf539)
-![Screenshot 2025-07-08 131330](https://github.com/user-attachments/assets/7b0d9ef8-d6a4-49a2-9356-c6968b48a2cc)
-![Screenshot 2025-07-08 131940](https://github.com/user-attachments/assets/7ff54308-7f8c-4ea4-9857-dd456a1905cf)
-![Screenshot 2025-07-08 131932](https://github.com/user-attachments/assets/67f5be9e-0ba7-4750-b71d-136c3d48fb11)
 
-**Submitted by:**
-Ganji Manogna
+![EcoRevive project screenshot dated July 8, 2025](https://github.com/user-attachments/assets/bdddef53-b122-472b-ab96-40d2bf3787d1)
+![EcoRevive project screenshot dated July 8, 2025](https://github.com/user-attachments/assets/fe7541bc-996f-454b-bdea-9b8fbea20eba)
+![EcoRevive project screenshot dated July 8, 2025](https://github.com/user-attachments/assets/0948b768-69c9-4a92-9202-032ea57bf539)
+![EcoRevive project screenshot dated July 8, 2025](https://github.com/user-attachments/assets/7b0d9ef8-d6a4-49a2-9356-c6968b48a2cc)
+![EcoRevive project screenshot dated July 8, 2025](https://github.com/user-attachments/assets/7ff54308-7f8c-4ea4-9857-dd456a1905cf)
+![EcoRevive project screenshot dated July 8, 2025](https://github.com/user-attachments/assets/67f5be9e-0ba7-4750-b71d-136c3d48fb11)
 
-**Mini Project for Academic Evaluation** 
+**Submitted by:** Ganji Manogna
+**Mini Project for Academic Evaluation**
